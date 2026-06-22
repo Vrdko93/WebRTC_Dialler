@@ -1,9 +1,7 @@
 package com.synergisticit.calls;
 
-public class CallRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
 
-	public CallRepository() {
-		// TODO Auto-generated constructor stub
-	}
+public interface CallRepository extends JpaRepository<CallEntity, Long> {
 
 }
