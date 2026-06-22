@@ -1,7 +1,6 @@
 package com.synergisticit.auth;
 
 import java.nio.charset.StandardCharsets;
-import java.security.Key;
 import java.util.Date;
 
 import javax.crypto.SecretKey;
@@ -18,7 +17,7 @@ public class JwtService {
 
     private final String SECRET = "mySuperSecretKeyForDemoOnly123456789";
 
-    private Key getSigningKey() {
+    private SecretKey getSigningKey() {
     	
         return Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
     }
@@ -37,7 +36,7 @@ public class JwtService {
     public String extractUsername(String token) {
 
         return Jwts.parser()
-                .verifyWith((SecretKey)getSigningKey())
+                .verifyWith(getSigningKey())
                 .build()
                 .parseSignedClaims(token)
                 .getPayload()
