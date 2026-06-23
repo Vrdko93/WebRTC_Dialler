@@ -1,5 +1,10 @@
 package com.synergisticit.transcript;
 
-public interface TranscriptRepository {
+import java.util.List;
 
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface TranscriptRepository extends JpaRepository<TranscriptEntity, Long> {
+
+	List<TranscriptEntity> findByCallIdOrderByTimestampAsc(Long callId);
 }

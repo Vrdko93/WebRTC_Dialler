@@ -9,6 +9,7 @@ function connectWebSocket(callId) {
 
         console.log("WebSocket connected");
 
+		// Call status updates
         stompClient.subscribe(
             "/topic/calls/" + callId,
             function (message) {
@@ -20,5 +21,22 @@ function connectWebSocket(callId) {
                 $("#callStatus").text(event.status);
             }
         );
+		
+		// Transcript updates
+		stompClient.subscribe(
+		    "/topic/transcripts/" + callId,
+		    function (message) {
+
+		        const transcript =
+		            JSON.parse(message.body);
+
+		        $("#transcriptBox").append(
+		            "<div><b>" +
+		            transcript.speaker +
+		            ":</b> " +
+		            transcript.text +
+		            "</div>");
+		    }
+		);
     });
 }
