@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+	<head>
+	    <meta charset="UTF-8">
+	    <title>Login</title>
+	
+	    <link rel="stylesheet" href="../css/styles.css">
+		<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	    <script src="../js/call.js"></script>
+		<script src="../js/auth.js"></script>
+		<script src="../js/api.js"></script>
+		<script src="../js/websocket.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+	</head>
+	
+	<body>
+		<h2>Call Console</h2>
+		
+		<div>
+		    Status:
+		    <span id="callStatus">IDLE</span>
+		</div>
+		
+		<button style="background-color: blue; color: white;" id="dialBtn">Dial</button>
+		<button style="background-color: green; color: white;" id="answerBtn">Answer</button>
+		<button style="background-color: red; color: white;" id="hangupBtn">Hangup</button>
+	</body>
+</html>

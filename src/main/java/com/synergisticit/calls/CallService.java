@@ -1,9 +1,73 @@
 package com.synergisticit.calls;
 
+import java.time.LocalDateTime;
+import org.springframework.stereotype.Service;
+import lombok.RequiredArgsConstructor;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
+
+@Service
+@RequiredArgsConstructor
 public class CallService {
 
-	public CallService() {
-		// TODO Auto-generated constructor stub
-	}
+    private final CallRepository callRepository;
+    private final SimpMessagingTemplate messagingTemplate;
 
+    public CallEntity createCall(String tenantId) {
+
+        CallEntity call = new CallEntity();
+
+        call.setTenantId(tenantId);
+        call.setStatus(CallStatus.RINGING);
+        call.setStartedAt(LocalDateTime.now());
+
+        CallEntity savedCall = callRepository.save(call);
+
+        messagingTemplate.convertAndSend(
+                "/topic/calls/" + savedCall.getId(),
+                new CallEvent(savedCall.getId(), savedCall.getStatus())
+        );
+
+        return savedCall;
+    }
+
+    public CallEntity answerCall(Long callId) {
+
+        CallEntity call = callRepository.findById(callId)
+        		.orElseThrow(() -> new RuntimeException("Call not found"));
+
+        call.setStatus(CallStatus.ANSWERED);
+
+        CallEntity savedCall = callRepository.save(call);
+
+        messagingTemplate.convertAndSend(
+                "/topic/calls/" + callId,
+                new CallEvent(callId, savedCall.getStatus())
+        );
+
+        return savedCall;
+    }
+
+    public CallEntity hangupCall(Long callId) {
+
+        CallEntity call = callRepository.findById(callId)
+                .orElseThrow(() -> new RuntimeException("Call not found"));
+
+        call.setStatus(CallStatus.HANGUP);
+        call.setEndedAt(LocalDateTime.now());
+
+        CallEntity savedCall = callRepository.save(call);
+
+        messagingTemplate.convertAndSend(
+                "/topic/calls/" + callId,
+                new CallEvent(callId, savedCall.getStatus())
+        );
+
+        return savedCall;
+    }
+
+    public CallEntity getCall(Long callId) {
+
+        return callRepository.findById(callId)
+                .orElseThrow(() -> new RuntimeException("Call not found"));
+    }
 }
