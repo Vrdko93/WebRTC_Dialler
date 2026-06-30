@@ -39,6 +39,7 @@ public class SecurityConfig {
                             "/html/**",
                             "/js/**",
                             "/css/**",
+                            "/sounds/**",
                             "/ws/**")
                     .permitAll()
                     .anyRequest()

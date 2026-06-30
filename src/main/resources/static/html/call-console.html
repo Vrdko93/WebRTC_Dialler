@@ -14,19 +14,64 @@
 		<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
 	</head>
 	
-	<body>
-		<h2>Call Console</h2>
+	<body style="background-color: rgb(83, 107, 172);">
+		<h1 style="color: white;">Call Console</h1>
 		
-		<div>
+		<label for="speaker" style="color: white;">Speaker:</label>
+
+		<button id="speakerToggleBtn">
+		    👤 Customer
+		</button>
+		
+		<br><br><div style="color: white;">
 		    Status:
 		    <span id="callStatus">IDLE</span>
 		</div>
+
+		<br>
+		<button style="background-color: blue; color: white;" id="dialBtn">📞 Dial</button>
+		<button style="background-color: green; color: white;" id="answerBtn">📞 Answer</button>
+		<button style="background-color: red; color: white;" id="hangupBtn">📞 Hangup</button>
+		<span id="callTimer">00:00</span>
+
+		<div id="wave" class="hidden">
+		    <span></span>
+		    <span></span>
+		    <span></span>
+		    <span></span>
+		    <span></span>
+		</div>
+	
+		<button style="background-color: rgb(128, 64, 64); color: white; margin-left: 135px;" id="analytics" onclick="window.location.href='dashboard.html'">Access Analytics Dashboard</button><br><br>
 		
-		<button style="background-color: blue; color: white;" id="dialBtn">Dial</button>
-		<button style="background-color: green; color: white;" id="answerBtn">Answer</button>
-		<button style="background-color: red; color: white;" id="hangupBtn">Hangup</button>
+
 		
-		<h3>Live Transcript</h3>
-		<div id="transcriptBox"></div>
+		<h2 style="color: white;">Live Transcript</h2>
+
+		<div id="transcriptBox"
+		     style="
+		        border:1px solid black;
+		        min-height:120px;
+				width:55%;
+		        padding:10px;
+				background-color: white;">
+		</div>
+		
+		<h2 style="color: white;">AI Analysis</h2>
+		
+		<div id="analyticsBox"
+		     style="
+		        border:1px solid black;
+		        min-height:120px;
+				width:15%;
+		        padding:10px;
+				background-color: white;">
+				
+				<div id="greetingBadge"></div>
+				<div id="intentBadge"></div>
+				<div id="confidenceBadge"></div>
+		</div>
+		
+
 	</body>
 </html>

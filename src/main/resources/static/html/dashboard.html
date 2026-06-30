@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+	<head>
+	    <meta charset="UTF-8">
+	    <title>Dashboard</title>
+	
+	    <link rel="stylesheet" href="../css/styles.css">
+		<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+		<script src="../js/api.js"></script>
+		<script src="../js/analytics.js"></script>
+	</head>
+	
+	<body style="background-color: rgb(83, 107, 172);">
+		
+		<h1 style="text-align: center; color: white">Analytics Dashboard</h1>
+		
+		<div class="dashboard">
+		
+			<div class="card">
+			    <h3>📞 Total Calls</h3>
+			    <p id="totalCalls"></p>
+			</div>
+	
+			<div class="card">
+			    <h3>⏱️ Average Duration</h3>
+			    <p id="avgDuration"></p>
+			</div>
+	
+			<div class="card">
+			    <h3>👋 Greeting Rate</h3>
+			    <p id="greetingRate"></p>
+			</div>
+	
+			<div class="card">
+			    <h3>🤖 Top Intent</h3>
+			    <p id="topIntent"></p>
+			</div>
+			
+		</div>
+		
+		<table id="callsTable">
+
+		    <thead>
+		        <tr>
+		            <th>ID</th>
+					<th>Tenant ID</th>
+		            <th>Call Status</th>
+		            <th>Call Started</th>
+		            <th>Call Ended</th>
+		        </tr>
+		    </thead>
+
+		    <tbody>
+		    </tbody>
+
+		</table>
+	</body>
+</html>

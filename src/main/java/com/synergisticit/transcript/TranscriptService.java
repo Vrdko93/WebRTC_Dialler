@@ -1,20 +1,17 @@
 package com.synergisticit.transcript;
 
 import java.time.LocalDateTime;
-import java.util.List;
-
-import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
-import lombok.RequiredArgsConstructor;
+import com.synergisticit.analytics.AnalysisResult;
+import lombok.AllArgsConstructor;
 
 @Service
-@RequiredArgsConstructor
+@AllArgsConstructor
 public class TranscriptService {
 
     private final TranscriptRepository transcriptRepository;
-    private final SimpMessagingTemplate messagingTemplate;
     
-    public TranscriptEntity saveTranscript(Long callId, String speaker, String text) {
+    public TranscriptEntity saveTranscript(Long callId, String speaker, String text, AnalysisResult result) {
 
         TranscriptEntity t = new TranscriptEntity();
 
@@ -23,19 +20,24 @@ public class TranscriptService {
         t.setText(text);
         t.setTimestamp(LocalDateTime.now());
 
-        TranscriptEntity savedTranscript =  transcriptRepository.save(t);
-        
-        TranscriptEvent event = new TranscriptEvent(callId, speaker, text);
-        
-        messagingTemplate.convertAndSend(
-                "/topic/transcripts/" + callId,
-                event);
-        
+        t.setGreeting(result.isGreetingDetected());
+        t.setIntent(result.getIntent().toString());
+        t.setConfidence(result.getConfidence());
+
+        TranscriptEntity savedTranscript = transcriptRepository.save(t);
+
+//        messagingTemplate.convertAndSend(
+//                "/topic/transcripts/" + callId,
+//                new TranscriptEvent(
+//                        callId,
+//                        speaker,
+//                        text));
+
         return savedTranscript;
     }
 
-    public List<TranscriptEntity> getTranscript(Long callId) {
+    public TranscriptEntity getTranscript(Long callId) {
 
-        return transcriptRepository.findByCallIdOrderByTimestampAsc(callId);
+        return transcriptRepository.findByCallId(callId);
     }
 }

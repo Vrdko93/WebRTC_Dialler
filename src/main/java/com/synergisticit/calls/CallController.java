@@ -1,5 +1,7 @@
 package com.synergisticit.calls;
 
+import java.util.List;
+
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -40,5 +42,11 @@ public class CallController {
     public CallEntity getCall(@PathVariable Long id) {
 
         return callService.getCall(id);
+    }
+    
+    @GetMapping
+    public List<CallEntity> getAllCalls() {
+    	
+        return callService.getAllCalls();
     }
 }

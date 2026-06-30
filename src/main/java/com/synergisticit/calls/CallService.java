@@ -1,8 +1,12 @@
 package com.synergisticit.calls;
 
 import java.time.LocalDateTime;
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.data.domain.Sort;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 
 @Service
@@ -22,10 +26,10 @@ public class CallService {
 
         CallEntity savedCall = callRepository.save(call);
 
-        messagingTemplate.convertAndSend(
-                "/topic/calls/" + savedCall.getId(),
-                new CallEvent(savedCall.getId(), savedCall.getStatus())
-        );
+//        messagingTemplate.convertAndSend(
+//                "/topic/calls/" + savedCall.getId(),
+//                new CallEvent(savedCall.getId(), savedCall.getStatus())
+//        );
 
         return savedCall;
     }
@@ -39,10 +43,10 @@ public class CallService {
 
         CallEntity savedCall = callRepository.save(call);
 
-        messagingTemplate.convertAndSend(
-                "/topic/calls/" + callId,
-                new CallEvent(callId, savedCall.getStatus())
-        );
+//        messagingTemplate.convertAndSend(
+//                "/topic/calls/" + callId,
+//                new CallEvent(callId, savedCall.getStatus())
+//        );
 
         return savedCall;
     }
@@ -57,10 +61,10 @@ public class CallService {
 
         CallEntity savedCall = callRepository.save(call);
 
-        messagingTemplate.convertAndSend(
-                "/topic/calls/" + callId,
-                new CallEvent(callId, savedCall.getStatus())
-        );
+//        messagingTemplate.convertAndSend(
+//                "/topic/calls/" + callId,
+//                new CallEvent(callId, savedCall.getStatus())
+//        );
 
         return savedCall;
     }
@@ -69,5 +73,10 @@ public class CallService {
 
         return callRepository.findById(callId)
                 .orElseThrow(() -> new RuntimeException("Call not found"));
+    }
+    
+    public List<CallEntity> getAllCalls() {
+    	
+        return callRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
     }
 }
