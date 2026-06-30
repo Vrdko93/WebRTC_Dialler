@@ -24,8 +24,8 @@
 		</button>
 		
 		<br><br><div style="color: white;">
-		    Status:
-		    <span id="callStatus">IDLE</span>
+		    Status: 
+		    <span id="callStatus">IDLE ☎️</span>
 		</div>
 
 		<br>
@@ -42,34 +42,40 @@
 		    <span></span>
 		</div>
 	
-		<button style="background-color: rgb(128, 64, 64); color: white; margin-left: 135px;" id="analytics" onclick="window.location.href='dashboard.html'">Access Analytics Dashboard</button><br><br>
+		<button style="background-color: rgb(128, 64, 64); color: white; margin-left: 135px;" id="analytics" onclick="window.location.href='dashboard.html'">📊 Access Analytics Dashboard</button><br><br>
 		
 
 		
-		<h2 style="color: white;">Live Transcript</h2>
+		<h2 style="color: white;">🎙️🔴 Live Transcript</h2>
 
 		<div id="transcriptBox"
 		     style="
 		        border:1px solid black;
-		        min-height:120px;
+		        height:160px;
 				width:55%;
 		        padding:10px;
-				background-color: white;">
+				background-color: white;
+				overflow-y: auto;
+				overflow-x: hidden;
+				resize: vertical;
+				">
 		</div>
 		
-		<h2 style="color: white;">AI Analysis</h2>
+		<h2 style="color: white;">🤖 AI Analysis</h2>
 		
 		<div id="analyticsBox"
 		     style="
 		        border:1px solid black;
 		        min-height:120px;
-				width:15%;
+				width:30%;
 		        padding:10px;
 				background-color: white;">
 				
 				<div id="greetingBadge"></div>
 				<div id="intentBadge"></div>
 				<div id="confidenceBadge"></div>
+				<br>
+				<div id="summaryText"></div>
 		</div>
 		
 

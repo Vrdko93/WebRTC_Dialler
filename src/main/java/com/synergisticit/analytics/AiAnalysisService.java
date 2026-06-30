@@ -27,7 +27,8 @@ public class AiAnalysisService {
             {
               "greetingDetected": true,
               "intent": "SUPPORT",
-              "confidence": 0.95
+              "confidence": 0.95,
+              "summary": "The customer called about a duplicate charge and the agent initiated a refund request."
             }
 
             Possible intents:

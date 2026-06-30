@@ -123,6 +123,8 @@ $(document).ready(function () {
 			
 		$("#confidenceBadge").text("");
 		
+		$("#summaryText").text("");
+		
 	    const response =
 	        await fetch(
 	            "http://localhost:8080/api/calls",
@@ -135,7 +137,7 @@ $(document).ready(function () {
 	
 	    currentCallId = call.id;
 	
-	    $("#callStatus").text(call.status).addClass("ringing");
+	    $("#callStatus").text(call.status + " ☎️").addClass("ringing");
 		
 		connectWebSocket(currentCallId);
 		
@@ -161,7 +163,7 @@ $(document).ready(function () {
 	
 	    const call = await response.json();
 	
-	    $("#callStatus").text(call.status).removeClass("ringing").addClass("answerCall");
+	    $("#callStatus").text(call.status + " ☎️").removeClass("ringing").addClass("answerCall");
 		//$("#callStatus").addClass("answerCall");
 		$("#wave").removeClass("hidden");
 		
@@ -228,6 +230,13 @@ $(document).ready(function () {
 			 $("#transcriptBox").html(
 			     fullTranscript + interimTranscript
 			 );
+			 
+			 const transcriptBox =
+			     $("#transcriptBox");
+
+			 transcriptBox.scrollTop(
+			     transcriptBox[0].scrollHeight
+			 );
 		 };
 
 		 recognizer.start();		
@@ -240,7 +249,7 @@ $(document).ready(function () {
 	$("#hangupBtn").click(async () => {
 
 		// 4. Update status
-		$("#callStatus").text("HANGUP").removeClass("ringing").removeClass("answerCall");
+		$("#callStatus").text("HANGUP" + " ☎️").removeClass("ringing").removeClass("answerCall");
 	    //$("#transcriptBox").text("");
 		callRingingSound.pause();
 		callRingingSound.currentTime = 0;
@@ -272,20 +281,22 @@ $(document).ready(function () {
 
 	    const result = await response.json();
 
-	    // 2. Update AI results
-	    $("#greetingBadge").text(
-	        `Greeting: ${result.greetingDetected ? "Yes" : "No"}`
-	    );
+		// 2. Update AI results
+		$("#greetingBadge").html(
+		    `<b>Greeting:</b> ${result.greetingDetected ? "Yes" : "No"}`
+		);
 
-	    $("#intentBadge").text(
-	        "Intent: " + result.intent
-	    );
+		$("#intentBadge").html(
+		    `<b>Intent:</b> ${result.intent}`
+		);
 
-	    $("#confidenceBadge").text(
-	        "AI Confidence: " +
-	        Math.round(result.confidence * 100) +
-	        "%"
-	    );
+		$("#confidenceBadge").html(
+		    `<b>AI Confidence:</b> ${Math.round(result.confidence * 100)}%`
+		);
+
+		$("#summaryText").html(
+		    `<b>Summary:</b> ${result.summary}`
+		);
 
 	    // 3. Actually end the call
 	    const hangupResponse =
