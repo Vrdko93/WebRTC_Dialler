@@ -8,6 +8,7 @@
 		<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 		<script src="../js/api.js"></script>
 		<script src="../js/analytics.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 	</head>
 	
 	<body style="background-color: rgb(83, 107, 172);">
@@ -37,6 +38,21 @@
 			</div>
 			
 		</div>
+
+		<div class="charts-row">
+		    <div class="chart-container">
+		        <canvas id="intentPieChart"></canvas>
+		    </div>
+			<div class="chart-container">
+			    <canvas id="durationChart"></canvas>
+			</div>
+		</div>
+		
+		<div class="bar-chart-container">
+		    <canvas id="callsPerDayChart"></canvas>
+		</div>
+	
+		<h1 style="text-align: center; color: white">Call History</h1>	
 		
 		<table id="callsTable">
 

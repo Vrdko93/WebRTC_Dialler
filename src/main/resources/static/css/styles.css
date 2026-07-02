@@ -229,3 +229,56 @@ button {
     color: red;
     font-weight: bold;
 }
+
+.charts-row {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: flex-start;
+
+    gap: 40px;
+
+    margin: 40px 0;
+
+    flex-wrap: wrap;
+}
+
+.chart-container {
+
+    width: 530px;
+
+    height: 400px;
+
+    background: #2b2b2b;
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.bar-chart-container {
+
+    width: 76%;
+
+    height: 400px;
+
+    background: #2b2b2b;
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+	margin: 0 auto;
+}
+
+#wordCloud{
+
+    width:500px;
+
+    height:400px;
+}
