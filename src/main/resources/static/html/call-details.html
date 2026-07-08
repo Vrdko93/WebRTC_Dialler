@@ -14,7 +14,7 @@
 	
 	<body style="background-color: rgb(83, 107, 172); margin:40px; font-family:Arial;">
 
-		<div style="display:flex; align-items:center; justify-content:space-between;">
+		<div id="callDetailsHeader">
 		    <h1 style="color:white; margin:0;">📞 Call Details</h1>
 		    <button id="exportPdfBtn">📄 Export to PDF</button>
 		</div>
@@ -22,23 +22,30 @@
 		<br>
 
 	    <div class="card2" id="callInfoCard">
+	        <h2>📝 Call Information</h2>
 
-	        <h2>Call Information</h2>
-
-	        <p><strong>Call ID:</strong> <span id="callId"></span></p>
-
-	        <p><strong>Status:</strong> <span id="status"></span></p>
-
-	        <p><strong>Started:</strong> <span id="started"></span></p>
-
-	        <p><strong>Ended:</strong> <span id="ended"></span></p>
-
-	        <p><strong>Duration:</strong> <span id="duration"></span></p>
-
+	        <p><strong>Call ID:</strong> 
+				<span id="callId"></span>
+			</p>
+			
+	        <p><strong>Status:</strong> 
+				<span id="status"></span>
+			</p>
+			
+	        <p><strong>Started:</strong> 
+				<span id="started"></span>
+			</p>
+			
+	        <p><strong>Ended:</strong> 
+				<span id="ended"></span>
+			</p>
+			
+	        <p><strong>Duration:</strong> 
+				<span id="duration"></span>
+			</p>
 	    </div>
 
 	    <div class="card2" id="analysisCard">
-
 	        <h2>🤖 AI Analysis</h2>
 
 	        <p><strong>Greeting:</strong>
@@ -55,21 +62,15 @@
 
 	        <p><strong>Summary:</strong>
 				<span id="summary"></span>
-			</p>       
-
+			</p>
 	    </div>
 
 	    <div class="card2">
-
-	        <h2>🎙 Transcript</h2>
-
+	        <h2>📋 Transcript</h2>
 	        <div id="transcriptBox2"></div>
-
 	    </div>
 
-	    <button id="backButton" onclick="window.location.href='dashboard.html'">
-	        ← Back to Dashboard
-	    </button>
+	    <button id="backButton" onclick="window.location.href='dashboard.html'">← Back to Dashboard</button>
 
 	</body>
 </html>

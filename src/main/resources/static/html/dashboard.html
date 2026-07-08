@@ -12,11 +12,10 @@
 	</head>
 	
 	<body style="background-color: rgb(83, 107, 172);">
-		
+		<button id="backToCallConsole" onclick="window.location.href='call-console.html'">← Back to Call Console</button>
 		<h1 style="text-align: center; color: white">Analytics Dashboard</h1>
 		
 		<div class="dashboard">
-		
 			<div class="card">
 			    <h3>📞 Total Calls</h3>
 			    <p id="totalCalls"></p>
@@ -35,14 +34,14 @@
 			<div class="card">
 			    <h3>🤖 Top Intent</h3>
 			    <p id="topIntent"></p>
-			</div>
-			
+			</div>		
 		</div>
 
 		<div class="charts-row">
 		    <div class="chart-container">
 		        <canvas id="intentPieChart"></canvas>
 		    </div>
+			
 			<div class="chart-container">
 			    <canvas id="durationChart"></canvas>
 			</div>
@@ -55,7 +54,6 @@
 		<h1 style="text-align: center; color: white">Call History</h1>	
 		
 		<table id="callsTable">
-
 		    <thead>
 		        <tr>
 		            <th>ID</th>
@@ -69,7 +67,7 @@
 
 		    <tbody>
 		    </tbody>
-
 		</table>
+		
 	</body>
 </html>
