@@ -59,29 +59,8 @@ $(document).ready(function () {
 	    updateTimer();
 	}
 	
-	// Upload to Spring Boot
-	async function uploadAudioChunk(blob) {
-
-	    const formData =
-	        new FormData();
-
-	    formData.append(
-	        "audio",
-	        blob,
-	        "chunk.webm");
-
-	    await fetch(
-	        "/api/calls/" + currentCallId + "/transcribe",
-	        {
-	            method: "POST",
-	            headers: {
-	                "Authorization":
-	                    "Bearer " +
-	                    localStorage.getItem("token")
-	            },
-	            body: formData
-	        });
-	}
+	$("#speakerToggleBtn").text("👤 Customer")
+	$("#speakerToggleBtn").addClass("customer-speaker");
 	
 	$("#speakerToggleBtn").click(function () {
 
@@ -164,20 +143,10 @@ $(document).ready(function () {
 	    const call = await response.json();
 	
 	    $("#callStatus").text(call.status + " ☎️").removeClass("ringing").addClass("answerCall");
-		//$("#callStatus").addClass("answerCall");
 		$("#wave").removeClass("hidden");
-		
-		// Capture Audio
-		 //const stream = await navigator.mediaDevices.getUserMedia({
-		   //  audio: true
-		 //});
 
-		 // Store it in stream
-		 //window.callStream = stream;
 
-		 const SpeechRecognition =
-		     window.SpeechRecognition ||
-		     window.webkitSpeechRecognition;
+		 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 		 if (!SpeechRecognition) {
 		     alert("Speech Recognition not supported");
@@ -192,13 +161,9 @@ $(document).ready(function () {
 
 		 recognizer.onresult = function(event) {
 
-		     let interimTranscript = "";
+		 let interimTranscript = "";
 
-		     for (
-		         let i = event.resultIndex;
-		         i < event.results.length;
-		         i++
-		     ) {
+		 for (let i = event.resultIndex; i < event.results.length; i++) {
 
 		         const transcript =
 		             event.results[i][0]
@@ -209,10 +174,9 @@ $(document).ready(function () {
 
 		         if (event.results[i].isFinal) {
 
-					//fullTranscript +=
 					if (speaker === "Agent")
 						fullTranscript +=
-					    `<b>${speaker}:</b> <span style=color:red;>${transcript}</span><br><br>`;
+					    `<span style=color:red;><b>${speaker}:</b> ${transcript}</span><br><br>`;
 					else 
 						fullTranscript += `<b>${speaker}:</b> ${transcript}<br><br>`;
 		         } 
@@ -220,7 +184,7 @@ $(document).ready(function () {
 
 					if (speaker === "Agent")
 						interimTranscript =
-					    `<b>${speaker}:</b> <span style=color:red;>${transcript}</span><br><br>`;
+					    `<span style=color:red;><b>${speaker}:</b> ${transcript}</span><br><br>`;
 					else 
 						interimTranscript += `<b>${speaker}:</b> ${transcript}<br><br>`;
 						
@@ -248,9 +212,9 @@ $(document).ready(function () {
 	
 	$("#hangupBtn").click(async () => {
 
-		// 4. Update status
+		
 		$("#callStatus").text("HANGUP" + " ☎️").removeClass("ringing").removeClass("answerCall");
-	    //$("#transcriptBox").text("");
+	 
 		callRingingSound.pause();
 		callRingingSound.currentTime = 0;
 		hangupSound.play();
@@ -310,8 +274,6 @@ $(document).ready(function () {
 	            });
 
 	    const call = await hangupResponse.json();
-
-
 
 	    // 5. Stop speech recognition
 	    if (recognizer) {

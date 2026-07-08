@@ -47,7 +47,7 @@ public class OpenAiSpeechToTextService implements SpeechToTextService {
                 }
             });
 
-            body.add("model", "whisper-1"); // or whisper-1
+            body.add("model", "whisper-1"); 
 
             HttpEntity<MultiValueMap<String, Object>> request = new HttpEntity<>(body, headers);
 
@@ -56,9 +56,10 @@ public class OpenAiSpeechToTextService implements SpeechToTextService {
             ObjectMapper mapper = new ObjectMapper();
             JsonNode root = mapper.readTree(response.getBody());
 
-            return root.get("text").asText();
+            return root.path("text").toString().replace("\"", "");
 
         } catch (Exception e) {
+        	
             throw new RuntimeException("STT failed", e);
         }
     }

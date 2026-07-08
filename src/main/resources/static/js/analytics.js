@@ -1,3 +1,9 @@
+function viewTranscript(callId) {
+
+    window.location.href =
+        `call-details.html?id=${callId}`;
+}
+
 $(document).ready(async function () {
 
 	function formatDate(dateString) {
@@ -346,6 +352,13 @@ $(document).ready(async function () {
 			            <td>${call.status}</td>
 			            <td>${formatDate(call.startedAt)}</td>
 			            <td>${formatDate(call.endedAt)}</td>
+						<td>
+						    <button
+						        class="view-btn"
+						        onclick="viewTranscript(${call.id})">
+						        📄 View Transcript
+						    </button>
+						</td>
 			        </tr>
 			    `);
 			});

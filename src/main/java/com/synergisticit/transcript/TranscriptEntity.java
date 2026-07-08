@@ -44,4 +44,7 @@ public class TranscriptEntity {
 
     @Column(name = "confidence")
     private Double confidence;
+    
+    @Column(name = "summary")
+    private String summary;
 }

@@ -23,15 +23,9 @@ public class TranscriptService {
         t.setGreeting(result.isGreetingDetected());
         t.setIntent(result.getIntent().toString());
         t.setConfidence(result.getConfidence());
+        t.setSummary(result.getSummary());
 
         TranscriptEntity savedTranscript = transcriptRepository.save(t);
-
-//        messagingTemplate.convertAndSend(
-//                "/topic/transcripts/" + callId,
-//                new TranscriptEvent(
-//                        callId,
-//                        speaker,
-//                        text));
 
         return savedTranscript;
     }

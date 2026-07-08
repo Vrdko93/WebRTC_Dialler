@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+	<head>
+	    <meta charset="UTF-8">
+	    <title>Call Details</title>
+	
+	    <link rel="stylesheet" href="../css/styles.css">
+		<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+		<script src="../js/auth.js"></script>
+		<script src="../js/api.js"></script>
+		<script src="../js/call.js"></script>
+		<script src="../js/transcript.js"></script>
+	</head>
+	
+	<body style="background-color: rgb(83, 107, 172); margin:40px; font-family:Arial;">
+
+		<div style="display:flex; align-items:center; justify-content:space-between;">
+		    <h1 style="color:white; margin:0;">📞 Call Details</h1>
+		    <button id="exportPdfBtn">📄 Export to PDF</button>
+		</div>
+		
+		<br>
+
+	    <div class="card2" id="callInfoCard">
+
+	        <h2>Call Information</h2>
+
+	        <p><strong>Call ID:</strong> <span id="callId"></span></p>
+
+	        <p><strong>Status:</strong> <span id="status"></span></p>
+
+	        <p><strong>Started:</strong> <span id="started"></span></p>
+
+	        <p><strong>Ended:</strong> <span id="ended"></span></p>
+
+	        <p><strong>Duration:</strong> <span id="duration"></span></p>
+
+	    </div>
+
+	    <div class="card2" id="analysisCard">
+
+	        <h2>🤖 AI Analysis</h2>
+
+	        <p><strong>Greeting:</strong>
+	            <span id="greeting"></span>
+	        </p>
+
+	        <p><strong>Intent:</strong>
+	            <span id="intent"></span>
+	        </p>
+
+	        <p><strong>Confidence:</strong>
+	            <span id="confidence"></span>
+	        </p>
+
+	        <p><strong>Summary:</strong>
+				<span id="summary"></span>
+			</p>       
+
+	    </div>
+
+	    <div class="card2">
+
+	        <h2>🎙 Transcript</h2>
+
+	        <div id="transcriptBox2"></div>
+
+	    </div>
+
+	    <button id="backButton" onclick="window.location.href='dashboard.html'">
+	        ← Back to Dashboard
+	    </button>
+
+	</body>
+</html>

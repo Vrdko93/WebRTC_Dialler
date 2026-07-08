@@ -2,12 +2,16 @@ package com.synergisticit.calls;
 
 import java.util.List;
 
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
 import com.synergisticit.user.UserEntity;
 import lombok.RequiredArgsConstructor;
 
@@ -48,5 +52,30 @@ public class CallController {
     public List<CallEntity> getAllCalls() {
     	
         return callService.getAllCalls();
+    }
+    
+    @GetMapping("/{id}/calldetails")
+    public CallDetails getCallDetails(@PathVariable Long id) {
+    	
+    	return callService.getCallAndTranscript(id);
+    }
+    
+    @GetMapping("/{id}/pdf")
+    public ResponseEntity<byte[]> exportPdf(@PathVariable Long id) {
+
+        CallDetails call = callService.getCallAndTranscript(id);
+
+        byte[] pdf = callService.generateCallReport(call);
+
+        return ResponseEntity.ok()
+
+            .header(
+                HttpHeaders.CONTENT_DISPOSITION,
+                "attachment; filename=call-report.pdf")
+
+            .contentType(
+                MediaType.APPLICATION_PDF)
+
+            .body(pdf);
     }
 }
