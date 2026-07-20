@@ -23,4 +23,5 @@ public class CallDetails {
     private boolean greetingDetected;
     private double confidence;
     private String summary;
+    private String nextBestAction;
 }

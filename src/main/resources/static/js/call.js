@@ -261,6 +261,10 @@ $(document).ready(function () {
 		$("#summaryText").html(
 		    `<b>Summary:</b> ${result.summary}`
 		);
+		
+		$("#nbaText").html(
+		    `⭐ <b>Next Best Action:</b> ${result.nextBestAction}`
+		);
 
 	    // 3. Actually end the call
 	    const hangupResponse =

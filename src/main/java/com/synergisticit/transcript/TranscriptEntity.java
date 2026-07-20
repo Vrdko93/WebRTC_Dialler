@@ -47,4 +47,6 @@ public class TranscriptEntity {
     
     @Column(name = "summary")
     private String summary;
+    
+    private String nextBestAction;
 }

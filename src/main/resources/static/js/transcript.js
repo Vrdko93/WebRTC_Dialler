@@ -69,6 +69,8 @@ $(document).ready(async function () {
 	
 	$("#summary").text(call.summary);
 	
+	$("#nbaText").text(call.nextBestAction);
+	
 	$("#exportPdfBtn").click(async function () {
 
 	    try {

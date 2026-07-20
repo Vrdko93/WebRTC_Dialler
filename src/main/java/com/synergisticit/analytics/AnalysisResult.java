@@ -15,4 +15,5 @@ public class AnalysisResult {
     private IntentType intent;
     private double confidence;
     private String summary;
+    private String nextBestAction;
 }

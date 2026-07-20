@@ -96,6 +96,7 @@ public class CallService {
     	callDetails.setConfidence(transcript.getConfidence());
     	callDetails.setConfidence(transcript.getConfidence());
     	callDetails.setSummary(transcript.getSummary());
+    	callDetails.setNextBestAction(transcript.getNextBestAction());
     	
     	return callDetails;
     }

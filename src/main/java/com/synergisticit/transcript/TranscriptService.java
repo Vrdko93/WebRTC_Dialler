@@ -24,6 +24,7 @@ public class TranscriptService {
         t.setIntent(result.getIntent().toString());
         t.setConfidence(result.getConfidence());
         t.setSummary(result.getSummary());
+        t.setNextBestAction(result.getNextBestAction());
 
         TranscriptEntity savedTranscript = transcriptRepository.save(t);
 
